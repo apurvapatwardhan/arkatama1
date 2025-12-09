@@ -1,0 +1,535 @@
+/* Custom Properties / Variables - DARK MODE */
+:root {
+  --color-dark-bg: #000000; /* PURE BLACK BACKGROUND */
+  --color-dark-bg-secondary: #222222;
+  --color-accent-orange: #FF5722;
+  --color-text-light: #F0F0F0;
+  --color-text-subtle: #AAAAAA; 
+  --font-primary: 'Poppins', sans-serif;
+  /* CSS variables for JavaScript light source manipulation (torch effect) */
+  --gradient-x: 40%; 
+  --gradient-y: 40%;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-dark-bg); 
+  color: var(--color-text-light);
+  line-height: 1.6;
+  overflow-x: hidden; 
+  min-height: 100vh;
+  position: relative; 
+  z-index: 1; /* Content above light layer */
+}
+
+
+/* --------------------------------------
+TORCH LIGHT EFFECT (Simplified & Fixed)
+-------------------------------------- */
+
+/* This is the fixed, background light layer */
+body::before { 
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Behind everything */
+  pointer-events: none;
+  
+  /* Radial Light Gradient: Pure White fading to Black */
+  background: radial-gradient(circle 600px at var(--gradient-x, 40%) var(--gradient-y, 40%), 
+      rgba(255, 255, 255, 0.45) 0%, /* Brighter white core */
+      rgba(255, 255, 255, 0.1) 30%, 
+      var(--color-dark-bg) 60%,     
+      var(--color-dark-bg) 100%);     
+      
+  /* Simplified Film Grain/Noise Filter - High performance */
+  /* This filter forces the GPU to dither the light, creating the grain effect */
+  filter: grayscale(1) contrast(150%) brightness(1.2); 
+  
+  will-change: background; /* Optimization hint */
+}
+/* -------------------------------------- */
+
+
+a {
+  color: var(--color-text-light);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--color-accent-orange);
+}
+
+.accent-color-bg {
+  background-color: var(--color-accent-orange);
+  color: var(--color-dark-bg);
+  padding: 0 4px;
+}
+
+.orange-text {
+  color: var(--color-accent-orange);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 2em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  color: var(--color-text-light);
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.info-label {
+  text-transform: uppercase;
+  font-size: 0.8em;
+  color: var(--color-accent-orange);
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+.info-group p, .info-group a {
+  color: var(--color-text-light);
+  display: block;
+  margin-bottom: 5px;
+}
+.info-group a:hover {
+  color: var(--color-text-subtle);
+}
+
+/* ======================================
+HEADER
+======================================
+*/
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  z-index: 100; /* CRITICAL: Must be higher than body::before (0) */
+  font-weight: 600;
+  text-transform: uppercase;
+  background-color: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
+}
+
+header .logo {
+  font-size: 1.2em;
+  padding: 2px 0;
+  border: 1px solid var(--color-text-subtle);
+}
+
+header .logo .accent-color-bg {
+  padding: 2px 5px;
+}
+
+header nav a {
+  margin-left: 30px;
+  letter-spacing: 1px;
+  font-size: 0.8em;
+  color: var(--color-text-subtle);
+}
+
+.nav-active {
+  color: var(--color-accent-orange) !important;
+}
+
+/* ======================================
+SECTIONS & LAYOUT 
+======================================
+*/
+.full-screen-section {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  padding: 40px;
+}
+
+
+/* ======================================
+HERO SECTION (Layout matching image)
+======================================
+*/
+#hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 0; 
+}
+
+.hero-content {
+  position: relative;
+  top: -5vh; 
+  left: -5vw; 
+  display: flex;
+  align-items: center;
+  z-index: 10; /* Ensure content is above the light layer */
+}
+
+.main-title-container {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  margin-right: -100px; 
+}
+
+.studio-pretext {
+  font-size: 1.5em;
+  color: var(--color-text-light); 
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-bottom: -15px;
+}
+
+.brand-name {
+  font-size: 8em; 
+  color: var(--color-accent-orange);
+  letter-spacing: 0px;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tagline {
+  font-size: 0.8em;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 300;
+  margin-top: 5px;
+}
+
+/* The dark semi-transparent rectangle and vertical line */
+.content-overlay {
+  position: absolute;
+  right: -400px; 
+  top: 50%;
+  transform: translateY(-50%);
+  width: 400px; 
+  height: 300px;
+  background-color: rgba(0, 0, 0, 0.5); 
+  z-index: 1;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vertical-line {
+  position: absolute;
+  right: 0;
+  bottom: -100px; 
+  height: 400px;
+  width: 1px;
+  background-color: var(--color-text-subtle);
+  transform-origin: top;
+}
+
+/* Visual Cues (Dots and text) */
+.visual-cue {
+  position: absolute;
+  color: var(--color-text-subtle);
+  font-size: 0.6em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 300;
+}
+
+.visual-cue span {
+  color: var(--color-text-subtle);
+  margin-right: 5px;
+  font-size: 0.8em;
+  vertical-align: middle;
+}
+
+.shadow-cue {
+  top: 25%;
+  left: 20%;
+}
+
+.light-cue {
+  bottom: 25%;
+  right: 35%;
+}
+
+.segments-text {
+  position: absolute;
+  bottom: 30px;
+  right: 40px;
+  color: var(--color-text-subtle);
+  font-size: 0.6em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-top: 1px solid var(--color-text-subtle);
+  padding-top: 5px;
+}
+
+/* ======================================
+ABOUT SECTION 
+======================================
+*/
+.about-section {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  padding-left: 0;
+  padding-top: 10vh;
+}
+.sidebar-text {
+  position: relative;
+  height: 100%;
+}
+.rotated-text {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform-origin: top left;
+  transform: rotate(-90deg) translateX(-100%);
+  white-space: nowrap;
+  font-size: 4em;
+  color: var(--color-text-subtle);
+  letter-spacing: 5px;
+  font-weight: 300;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 50px;
+  padding-right: 40px;
+}
+.text-block {
+  font-size: 0.9em;
+  max-width: 400px;
+}
+.text-block p {
+  margin-bottom: 20px;
+}
+.key-concept {
+  padding: 15px;
+  border-left: 2px solid var(--color-accent-orange);
+  background-color: var(--color-dark-bg-secondary);
+  line-height: 1.8;
+}
+.process-title {
+  font-size: 1.2em;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  color: var(--color-text-subtle);
+}
+.process-grid-container {
+  padding-top: 30px;
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  max-width: 700px;
+}
+.grid-item {
+  background-color: var(--color-dark-bg-secondary);
+  padding: 20px 20px 20px 40px;
+  position: relative;
+  border-top: 1px solid var(--color-dark-bg);
+  border-bottom: 1px solid var(--color-dark-bg);
+  min-height: 120px;
+}
+.grid-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 5px;
+  background-color: var(--color-accent-orange);
+  transition: width 0.3s;
+}
+.grid-item:hover::before {
+  width: 10px;
+}
+.grid-item .label {
+  font-size: 0.7em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  margin-bottom: 5px;
+}
+.grid-item h4 {
+  font-size: 1em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+
+/* ======================================
+CONTACT SECTION 
+======================================
+*/
+.contact-section {
+  padding-top: 10vh; 
+  min-height: 80vh; 
+  text-align: center; 
+}
+
+.contact-form-container {
+  max-width: 600px; 
+  margin: 0 auto;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px; 
+}
+
+.contact-form input, 
+.contact-form textarea {
+  width: 100%; 
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid var(--color-dark-bg);
+  background-color: var(--color-dark-bg-secondary);
+  color: var(--color-text-light);
+  font-family: var(--font-primary);
+  font-size: 1em;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.submit-btn {
+  background-color: var(--color-accent-orange);
+  color: var(--color-dark-bg);
+  border: none;
+  padding: 15px 30px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background-color 0.3s;
+  align-self: center; 
+  max-width: 300px; 
+}
+
+.submit-btn:hover {
+  background-color: #e64a19;
+}
+
+
+/* ======================================
+FOOTER 
+======================================
+*/
+.site-footer {
+  background-color: var(--color-dark-bg-secondary);
+  padding: 40px 40px 20px; 
+  text-align: center;
+  border-top: 1px solid var(--color-dark-bg);
+  z-index: 10;
+  position: relative; /* Ensure it stacks correctly above the light layer */
+}
+
+.footer-content-grid {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+}
+
+.contact-info-block {
+  display: flex; 
+  justify-content: space-around;
+  gap: 30px;
+  flex-wrap: wrap; 
+}
+
+.info-group {
+  max-width: 300px; 
+  text-align: left;
+}
+
+.copyright-text {
+  font-size: 0.8em;
+  color: var(--color-text-subtle);
+  padding-top: 20px;
+  border-top: 1px solid var(--color-dark-bg);
+  display: block;
+}
+
+
+/* ======================================
+RESPONSIVENESS
+======================================
+*/
+@media (max-width: 900px) {
+  /* About Section */
+  .about-section {
+      grid-template-columns: 1fr;
+      padding-left: 40px;
+  }
+  .rotated-text {
+      display: none; 
+  }
+  .about-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-right: 0;
+  }
+  .text-block {
+      max-width: 100%;
+  }
+  
+  /* Contact Form */
+  .contact-form {
+      padding: 0;
+  }
+  .submit-btn {
+      align-self: stretch; 
+      max-width: 100%;
+  }
+
+  /* Footer responsiveness */
+  .contact-info-block {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+  }
+  .info-group {
+      max-width: 100%;
+  }
+  .info-group p, .info-group a {
+      text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+      padding: 20px;
+  }
+  header nav {
+      display: none;
+  }
+  .full-screen-section {
+      padding: 60px 20px;
+  }
+  .brand-name {
+      font-size: 4em;
+  }
+  .contact-section {
+      min-height: 60vh;
+  }
+}
